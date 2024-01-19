@@ -215,7 +215,7 @@ The following table shows what each bit of each letter of every word corresponds
 </tbody>
 </table>
 
-Note how the fifth word only contains four letters. This is because the fifth letter of this word is the checksum (more on that later).
+Note how the fifth word only contains four letters. This is because the fifth letter of this word is the checksum ([more on that later](https://github.com/AkagitsuneYuki/MetalGearPasswordGen/wiki/Basics-of-Password-Generation#the-checksum)).
 
 All the letters are initialized to zero, meaning all the bits are turned off. When the password is generated, it toggles the necessary bits in each letter and then converts its binary value to a specified digit based on this look-up table.
 
@@ -233,9 +233,9 @@ _Metal Gear_'s password system is no exception.
 
 The fifth letter of the fifth word in the password is the checksum. It's determined with the following algorithm:
 1. Take the numerical values of the first 24 letters and sum them up.
-2. If this value is greater than 507, add 2, else if it's greater than 252 but less than or equal to 507, add 1.
+2. If this value is greater than 507, add 2; else if it's greater than 252 but not 507, add 1; otherwise, don't add anything.
 3. Add 7.
-4. If the value is greater than or equal to 32, subtract 32.
+4. If the value is greater than, or equal to 32, subtract 32.
 5. Repeat step 4 until the value is less than 32.
 6. Convert the value to a digit based on the look-up tables above and put it at the end of the fifth word.
 
@@ -259,3 +259,17 @@ while (val >= 32):
 
 add val.digit to password
 ```
+
+## Special Rules
+Aside from the checksum, there are a few rules that every password MUST follow to be valid.
+1. Your rank must be at least one.
+2. Your rank must not be more than four.
+3. You must not have more than 20 mines.
+4. You must not have more than 20 explosives.
+5. You must not have more than 20 missiles.
+6. You must not have more than 90 grenades for the grenade launcher.
+7. You must not have more than 30 rockets for the rocket launcher.
+
+While not a rule to determine a password's validity, it's worth mentioning that the game will always toggle the 'cigarettes' bit when generating a password, even if the player used a password with that bit toggled. Likely because Snake has a pack of cigarettes by default when starting a new game.
+
+Also of note is that rules one and two limit the digits that the first character of a password can be. The first character can only be one of 16 possible letters. They are '2,' '3,' '4,' '5,' 'D,' 'E,' 'F,' 'G,' 'L,' 'M,' 'N,' 'O,' 'T,' 'U,' 'V,' and 'W.' Any other digit would instantly make the password invalid.
