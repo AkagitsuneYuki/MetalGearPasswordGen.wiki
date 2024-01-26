@@ -12,9 +12,9 @@ FUCKM E1111
 
 _This_ is a valid password.
 
-What makes it great is not only that it spells out the F-word, but the phrase perfectly describes the situation that it puts the player into. "Fuck me," okay. Here's the final boss, but you don't have any weapons to fight him with. Good fucking luck, asshole.
+What makes it great isn't just that it spells out the F-word, but the phrase perfectly describes the situation it puts the player into. "Fuck me," okay. Here's the final boss, but you don't have any weapons to fight him with. Good fucking luck, asshole.
 
-This password is so well known that in the _Metal Gear Solid: Master Collection_, it's the only password that Konami blacklisted, despite passing all of the validity checks in the password system. Other profane passwords work, just not this one.
+This password is so well known that in the _Metal Gear Solid: Master Collection_, it's the only password Konami blacklisted, despite passing all of the validity checks in the password system. Other profane passwords work, just not this one.
 
 # Decoding the Password
 ## Bit Decoding
@@ -26,7 +26,7 @@ When checking the bits against the table table, we see that the password does th
 * The Supercomputer, Tank, Bull Tank, and Twin Shot have been defeated,
 * Snake's rank is set to 3,
 * Snake has obtained the Missile
-* Prisoners number 1, 6, 9, 12, and 14 have been rescued.
+* Prisoners numbered 1, 6, 9, 12, and 14 have been rescued.
 
 No other bosses have been defeated; Snake has no other weapons or any equipment; despite having the Missile, he has no ammo for it; and with the Supercomputer being defeated, Snake will start at the end of the game with the countdown going but with no way to defeat CaTaffy (as far as I can tell, you can't punch him to death).
 
