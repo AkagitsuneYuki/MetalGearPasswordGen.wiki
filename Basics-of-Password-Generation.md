@@ -270,6 +270,6 @@ Aside from the checksum, there are a few rules that every password MUST follow t
 6. You must not have more than 90 grenades for the grenade launcher.
 7. You must not have more than 30 rockets for the rocket launcher.
 
-While not a rule to determine a password's validity, it's worth mentioning that the game will always toggle the 'cigarettes' bit when generating a password, even if the player used a password with that bit toggled. Likely because Snake has a pack of cigarettes by default when starting a new game.
+While not a rule to determine a password's validity, it's worth mentioning that the game will always toggle the 'cigarettes' bit when generating a password, even if the player used a password without that bit toggled. Likely because Snake has a pack of cigarettes by default when starting a new game.
 
 Also of note is that rules one and two limit the digits that the first character of a password can be. The first character can only be one of 16 possible letters. They are '2,' '3,' '4,' '5,' 'D,' 'E,' 'F,' 'G,' 'L,' 'M,' 'N,' 'O,' 'T,' 'U,' 'V,' and 'W.' Any other digit would instantly make the password invalid.
