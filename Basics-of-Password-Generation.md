@@ -183,7 +183,7 @@ The following table shows what each bit of each letter of every word corresponds
     <td rowspan="4">5</td>
     <td>1</td>
     <td>Captured</td>
-    <td>Unknown/Unused</td>
+    <td>Unknown (Drains Snake's HP)</td>
     <td>Unknown/Unused</td>
     <td>Prisoner #15</td>
     <td>Prisoner #16</td>
