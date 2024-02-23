@@ -227,38 +227,98 @@ When calculating the checksum, the digits are converted back to their numerical 
 
 
 ## The Checksum
-[Checksums](https://en.wikipedia.org/wiki/Checksum) are a common and easy way to determine the validity of data. The main purpose of a checksum in a video game password is to prevent the player from just guessing a password or to prevent improper data from being loaded.
+[Checksums](https://en.wikipedia.org/wiki/Checksum) are a common and easy way to determine data validity. The main purpose of a checksum in a video game password is to prevent the player from just guessing a password or to prevent improper data from being loaded.
 
 _Metal Gear_'s password system is no exception.
 
-The fifth letter of the fifth word in the password is the checksum. It's determined with the following algorithm:
-1. Take the numerical values of the first 24 letters and sum them up.
-2. If this value is greater than 507, add 2; else if it's greater than 252 but not 507, add 1; otherwise, don't add anything.
-3. Add 7.
-4. If the value is greater than, or equal to 32, subtract 32.
-5. Repeat step 4 until the value is less than 32.
-6. Convert the value to a digit based on the look-up tables above and put it at the end of the fifth word.
+Originally the checksum used in this generator was a reimplementation of [Doug Babcock's findings](https://www.dougbabcock.com/mg-passwords.txt), but his checksum algorithm is better suited to generating the checksum by hand. The actual game code works differently compared to Doug's work.
+
+This is the raw 6502 assembly code for the checksum subroutine:
+```
+checksum:
+    LDX #$17
+    CLC
+    
+    LDA #$07
+
+checksum_loop:
+    ADC password_data,X ;Adress A8 is the raw password
+    DEX
+    BPL checksum_loop
+    
+    AND #$1F
+    RTS
+```
+
+The subroutine uses the _A_ and _X_ registers and the _carry_ flag to calculate the checksum.
+
+_X_ is used as a counter for the checksum loop and as an offset for adding to the checksum. It starts at 0x17 (23 in decimal) and decrements upon each iteration of the loop until it equals 0xFF (255 as an unsigned 8-bit number, or -1 as a signed number in this case).
+
+_A_ holds the result of the checksum. Before the checksum loop, _A_ is initialized to 7. For each iteration of the loop, the value at `password_data + X` is added to _A_. The addition done is not typical as the _add with carry_ instruction is used.
+
+_ADC_, or _Add with Carry_, takes the value at a given address plus an offset, adds it to the _A_ register, and adds 1 if the _carry_ flag is set. This flag is set when adding overflows from 255 to 0. So for example, if _A_ is 254, the _carry_ flag isn't set, and we add 5; _A_ becomes 3 and the _carry_ flag gets set to on. Now, if we use _ADC_ to add another 5 to _A_, _A_ equals 8, then we add an extra 1 because the _carry_ flag is set. Afterward, the _carry_ flag is cleared.
+
+After all of this addition, _A_ is then _anded_ with 0x1F (31 in decimal), essentially making it a number between 0 and 31 inclusive.
 
 In pseudocode, it looks something like this:
 ```
-val = 0
-
-for each digit in password:
-    val = val + digit.value
-
-if (val > 252):
-    if (val > 507):
-        val = val + 2
-    else:
-        val = val + 1
-
-val = val + 7
-
-while (val >= 32):
-    val = val - 32
-
-add val.digit to password
+checksum:
+    x = 0x17
+    carry = 0
+    
+    //'a' is at least two bytes here, but one byte on the NES
+    a = 7
+    
+    while(x >= 0):
+        //Add
+        a += password_data[x]
+        //With Carry
+        a += carry
+        
+        //Set the carry flag if 'a' overflows
+        if(a > 0xFF):
+            carry = 1
+        //Otherwise clear it
+        else:
+            carry = 0
+        
+        //Simulate 'a' as a byte rather than an integer
+        a &= 0xFF
+        
+        x--
+        
+    a &= 0x1F
+    
+    return a
 ```
+
+Or something like this in a C-style language:
+```
+int Checksum()
+{
+    int carry = 0;
+    int a = 7;
+    
+    for(int x = 0x17; x >= 0; x--)
+    {
+        //Add with Carry
+        a += password_data[x];
+        a += carry;
+
+        //Set or clear the carry flag
+        carry = (a > 0xFF) ? 1 : 0;
+
+        //Simulate 'a' as a byte
+        a &= 0xFF;
+    }
+    
+    a &= 0x1F;
+    
+    return a;
+}
+```
+
+This is not something that would be easy to do on paper, so following [Doug's work](https://www.dougbabcock.com/mg-passwords.txt) would be a better option when doing this manually and not with code.
 
 ## Special Rules
 Aside from the checksum, there are a few rules that every password MUST follow to be valid.
@@ -270,6 +330,6 @@ Aside from the checksum, there are a few rules that every password MUST follow t
 6. You must not have more than 90 grenades for the grenade launcher.
 7. You must not have more than 30 rockets for the rocket launcher.
 
-While not a rule to determine a password's validity, it's worth mentioning that the game will always toggle the 'cigarettes' bit when generating a password, even if the player used a password without that bit toggled. Likely because Snake has a pack of cigarettes by default when starting a new game.
+While not a rule to determine a password's validity, it's worth mentioning that the game will always toggle the 'cigarettes' bit when generating a password, even if the player used a password without that bit toggled. It's likely because Snake has a pack of cigarettes by default when starting a new game.
 
 Also of note is that rules one and two limit the digits that the first character of a password can be. The first character can only be one of 16 possible letters. They are '2,' '3,' '4,' '5,' 'D,' 'E,' 'F,' 'G,' 'L,' 'M,' 'N,' 'O,' 'T,' 'U,' 'V,' and 'W.' Any other digit would instantly make the password invalid.
