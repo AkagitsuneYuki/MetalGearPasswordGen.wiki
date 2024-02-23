@@ -63,7 +63,7 @@ The following table shows what each bit of each letter of every word corresponds
     <td>Prisoner #12</td>
     <td>Prisoner #13</td>
     <td>Prisoner #14</td>
-    <td>Unknown/Unused</td>
+    <td>Fake Dr. Pettrovich</td>
   </tr>
   <tr>
     <td>2</td>
@@ -91,7 +91,7 @@ The following table shows what each bit of each letter of every word corresponds
   </tr>
   <tr>
     <td>5</td>
-    <td>Unknown/Unused</td>
+    <td>Dummied out Rations + 16?</td>
     <td>Rations + 8</td>
     <td>Rations + 4</td>
     <td>Rations + 2</td>
@@ -183,8 +183,8 @@ The following table shows what each bit of each letter of every word corresponds
     <td rowspan="4">5</td>
     <td>1</td>
     <td>Captured</td>
-    <td>Unknown (Drains Snake's HP)</td>
-    <td>Unknown/Unused</td>
+    <td>Poisoned</td>
+    <td>Unknown/Unused Prisoner</td>
     <td>Prisoner #15</td>
     <td>Prisoner #16</td>
   </tr>
