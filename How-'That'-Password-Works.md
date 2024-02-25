@@ -1,4 +1,4 @@
-If you don't know, _that_ password is one of, if not the most well-known passwords for _Metal Gear_. The password puts the player at the end of the game before CaTaffy without any equipment. The password is easy to remember and rather... provocative, to say the least.
+If you didn't know, _that_ password is one of, if not the most well-known passwords for _Metal Gear_. The password puts the player at the end of the game before CaTaffy without any equipment. The password is easy to remember and rather... provocative, to say the least.
 
 So, what is the password? And why haven't I said it yet?
 
@@ -35,7 +35,7 @@ Despite the scenario being impossible to achieve through normal gameplay (especi
 ## The Checksum
 The [checksum algorithm](https://github.com/AkagitsuneYuki/MetalGearPasswordGen/wiki/Basics-of-Password-Generation#the-checksum) is rather simple. To summarize, it adds all the password bytes converted to numbers, plus one if the addition surpasses 255, and an extra 7.
 
-We already know that the character '1' is converted to zero and that the rest of the password is `01011 11010 01000 10000 10010 01010` in binary. When converting their binary representations to decimal, we get '11 26 8 16 18 10'. Add them up, plus 7, and you get 96.
+We already know that the character '1' is converted to zero and that the rest of the password is `01011 11010 01000 10000 10010 01010` in binary. When converting their binary representations to decimal, we get 11, 26, 8, 16, 18, and 10. Add them up, plus 7, and we get 96.
 
 The last step of the checksum is to use the _[AND](https://en.wikipedia.org/wiki/Bitwise_operation#AND)_ operation between the sum and 31, essentially converting it to a number between 0 and 31 inclusive.
 
